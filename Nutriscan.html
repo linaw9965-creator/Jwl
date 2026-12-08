@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NutriScan AI</title>
+<meta name="claude:search" content="NutriScan AI is a food-scanning and nutrition tracking app. Take or upload a photo of a meal, get AI-estimated foods, servings, calories, macros, a 1–100 health score and healthier swaps, then log it to a daily dashboard. Green wellness design, similar to a calorie counter or meal tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--pri:#20865A;--mint:#DDF5E7;--bg:#F8FAF7;--tx:#202820;--lime:#A8D96C;--card:#fff;--mut:#5d6b60;--line:#e2eadf;--warn:#c4572b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121712;--tx:#eaf2e8;--card:#1b231c;--mint:#1f3a2a;--mut:#9fb0a2;--line:#2a352c}}
+:root[data-theme="dark"]{--bg:#121712;--tx:#eaf2e8;--card:#1b231c;--mint:#1f3a2a;--mut:#9fb0a2;--line:#2a352c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(2.3rem,7vw,4.2rem)}h2{font-size:1.7rem}h3{font-size:1.15rem}
+a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{max-width:1080px;margin:auto;display:flex;align-items:center;gap:6px;padding:10px 16px;overflow-x:auto}
+.logo{font:700 1.25rem Fraunces,serif;color:var(--pri);margin-right:auto;text-decoration:none;white-space:nowrap}
+nav a.l{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap;color:var(--mut)}
+nav a.l.on{background:var(--mint);color:var(--pri)}
+main{max-width:1080px;margin:auto;padding:24px 16px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;font:600 1rem Figtree,sans-serif;cursor:pointer;background:var(--pri);color:#fff;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.sec{background:var(--mint);color:var(--pri)}.btn.lime{background:var(--lime);color:#1b2a12}.btn.sm{padding:7px 14px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+label{font-weight:600;font-size:.9rem;display:block;margin:10px 0 4px}
+.hero{display:grid;gap:28px;grid-template-columns:1.1fr .9fr;align-items:center;padding:24px 0 40px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#fff 0 58%,var(--mint) 59% 100%);display:grid;place-items:center;position:relative;box-shadow:0 20px 60px rgba(32,134,90,.18);max-width:380px;margin:auto;width:100%}
+.plate svg{width:78%}
+.scanline{position:absolute;left:10%;right:10%;height:3px;border-radius:3px;background:var(--lime);box-shadow:0 0 14px var(--lime);animation:sc 3s ease-in-out infinite}
+@keyframes sc{0%,100%{top:18%}50%{top:80%}}
+.muted{color:var(--mut)}.small{font-size:.85rem}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--mint);color:var(--pri);font-weight:600;font-size:.8rem;margin:2px 4px 2px 0}
+.bar{height:10px;border-radius:9px;background:var(--mint);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px;transition:width .6s}
+.drop{border:2px dashed var(--pri);border-radius:24px;padding:24px;text-align:center;background:var(--mint)}
+.drop img,.drop video{max-width:100%;max-height:320px;border-radius:16px}
+.spin{width:44px;height:44px;border-radius:50%;border:5px solid var(--mint);border-top-color:var(--pri);animation:r 1s linear infinite;margin:auto}
+@keyframes r{to{transform:rotate(360deg)}}
+.err{background:#fbe9e2;color:#8a3412;border-radius:16px;padding:12px 16px}
+.ok{background:var(--mint);color:var(--pri);border-radius:16px;padding:12px 16px;font-weight:600}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.stat{text-align:center}.stat b{display:block;font:700 1.6rem Fraunces,serif}
+.item{border-top:1px solid var(--line);padding:14px 0}
+.hist{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.hist img,.ph{width:64px;height:64px;border-radius:16px;object-fit:cover;background:var(--mint);flex:none}
+.score{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font:700 2rem Fraunces,serif;color:#fff;flex:none}
+ul.t{padding-left:1.1rem;margin:.3rem 0}
+.est{font-size:.8rem;color:var(--mut);border-left:3px solid var(--lime);padding-left:10px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav>
+<a class="logo" href="#home">NutriScan AI</a>
+<a class="l" data-r="home" href="#home">Home</a><a class="l" data-r="scan" href="#scan">Scan</a><a class="l" data-r="dashboard" href="#dashboard">Dashboard</a><a class="l" data-r="history" href="#history">History</a><a class="l" data-r="profile" href="#profile">Profile</a>
+</nav></header>
+<main id="app"></main>
+<script>
+(function(){
+var mem={};
+function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return mem[k]!==undefined?mem[k]:d}}
+function sv(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var DEF={name:"",kcal:2000,protein:100,carbs:250,fat:65,prefs:[]};
+var PREFS=["Vegetarian","Vegan","Gluten-free","Dairy-free","Low sodium","High protein"];
+var goals=Object.assign({},DEF,ld("ns_goals",{}));
+var log=ld("ns_log",[]);
+var S={img:null,thumb:null,blob:null,res:null,busy:false,err:"",saved:false,stream:null,meal:"lunch"};
+var app=document.getElementById("app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function n(x){x=Number(x);return isFinite(x)?x:0}
+function r1(x){return Math.round(n(x)*10)/10}
+function today(){return new Date().toISOString().slice(0,10)}
+function plate(){return '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#DDF5E7" stroke-width="6"/><ellipse cx="72" cy="86" rx="34" ry="26" fill="#A8D96C"/><circle cx="76" cy="82" r="9" fill="#20865A"/><circle cx="60" cy="92" r="8" fill="#20865A"/><circle cx="90" cy="94" r="8" fill="#20865A"/><ellipse cx="130" cy="78" rx="26" ry="20" fill="#f2b45a"/><ellipse cx="118" cy="128" rx="40" ry="22" fill="#e8744f"/><circle cx="100" cy="120" r="6" fill="#fff" opacity=".6"/><circle cx="124" cy="132" r="6" fill="#fff" opacity=".6"/></svg>'}
+function totals(items){var t={kcal:0,protein:0,carbs:0,fat:0,fiber:0,sugar:0,sodium:0};(items||[]).forEach(function(i){for(var k in t)t[k]+=n(i[k])});return t}
+function mealTot(m){return totals(m.items)}
+
+/* ---------- views ---------- */
+var V={};
+V.home=function(){return '<section class="hero"><div><h1>Know What’s on Your Plate.</h1><p class="muted" style="font-size:1.15rem;max-width:34rem">Snap or upload a photo of your meal. NutriScan AI identifies the foods, estimates the portions and gives you calories, macros and a health score you can adjust and track.</p><div class="row" style="margin-top:20px"><a class="btn" href="#scan">Scan Your Food</a><a class="btn sec" href="#dashboard">View dashboard</a></div></div><div class="plate">'+plate()+'<div class="scanline"></div></div></section>'
++'<h2>What you get</h2><div class="grid g3" style="margin-bottom:32px">'
++[["Scan or upload","Use your camera or pick a photo. Several foods on one plate are listed separately."],["Estimated nutrition","Calories, protein, carbs, fat, fiber, sugar, sodium and notable vitamins, calculated from the foods and servings identified."],["Health score","A 1–100 score with the reasons, strengths, weaknesses and healthier swaps."],["Daily tracker","Log breakfast, lunch, dinner and snacks and follow your goals."],["Correct anything","Fix a food name or serving size and the numbers update."],["History","Every logged meal with its photo, date and nutrition."]].map(function(f){return '<div class="card"><h3>'+f[0]+'</h3><p class="muted" style="margin:0">'+f[1]+'</p></div>'}).join('')+'</div>'
++'<h2>How it works</h2><div class="grid g3"><div class="card"><b>1. Photograph your meal</b><p class="muted">Good light and a top-down view work best.</p></div><div class="card"><b>2. Review the foods</b><p class="muted">Check the detected foods and portion sizes and correct them if needed.</p></div><div class="card"><b>3. Log it</b><p class="muted">Save the meal to see how your day adds up.</p></div></div><p class="est">All nutrition values are estimates. Foods and portions are identified from the photo and nutrient values come from typical nutrition data, not measured from the image.</p>'};
+
+V.scan=function(){
+var h='<h2>Food scanner</h2><div class="grid g2" style="align-items:start"><div class="card">';
+h+='<div class="drop" id="drop">'+(S.stream?'<video id="vid" autoplay playsinline muted></video>':S.img?'<img src="'+S.img+'" alt="Food photo preview">':'<div style="font-size:3rem" aria-hidden="true">🥗</div><p class="muted">Take a photo or upload one from your gallery.</p>')+'</div>';
+h+='<div class="row" style="margin-top:14px">';
+if(S.stream)h+='<button class="btn lime" id="snap">Capture photo</button><button class="btn sec" id="stopcam">Cancel</button>';
+else h+='<button class="btn sec" id="cam">Take photo</button><button class="btn sec" id="up">Upload image</button>';
+h+='<input type="file" id="file" accept="image/*" hidden><input type="file" id="file2" accept="image/*" capture="environment" hidden></div>';
+h+='<div class="row" style="margin-top:14px"><button class="btn" id="go" '+(S.img&&!S.busy?'':'disabled')+'>Analyze Food</button>'+(S.img?'<button class="btn sec" id="clr">Clear</button>':'')+'</div>';
+if(S.err)h+='<div class="err" style="margin-top:14px" role="alert">'+esc(S.err)+'</div>';
+h+='</div><div id="res">'+(S.busy?'<div class="card" style="text-align:center"><div class="spin"></div><p class="muted">Identifying foods and estimating nutrition…</p></div>':S.res?resHtml():'<div class="card muted">Your results will appear here.</div>')+'</div></div>';
+return h};
+
+function resHtml(){var R=S.res,t=totals(R.items),sc=Math.max(1,Math.min(100,Math.round(n(R.score)))),col=sc>=70?'#20865A':sc>=45?'#c99a1f':'#c4572b';
+var h='<div class="card"><div class="row" style="gap:16px"><div class="score" style="background:'+col+'">'+sc+'</div><div><h3>Health score</h3><div class="muted small">Estimated, out of 100</div></div></div><p>'+esc(R.reason)+'</p>';
+h+='<div class="grid g2"><div><b>Strengths</b><ul class="t">'+(R.strengths||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div><div><b>Weaknesses</b><ul class="t">'+(R.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div>';
+if((R.alternatives||[]).length)h+='<b>Healthier alternatives</b><ul class="t">'+R.alternatives.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>';
+h+='</div><div class="card" style="margin-top:16px"><h3>Detected foods</h3>';
+R.items.forEach(function(it,i){h+='<div class="item"><div class="row"><b style="flex:1">'+esc(it.name)+'</b><span class="pill">'+Math.round(n(it.kcal))+' kcal</span></div><div class="muted small">'+esc(it.serving_text||'')+'</div><div class="row" style="margin-top:8px"><div style="flex:1;min-width:110px"><label for="g'+i+'">Serving (g)</label><input type="number" min="1" id="g'+i+'" data-i="'+i+'" class="gin" value="'+Math.round(n(it.grams))+'"></div><div style="flex:2;min-width:150px"><label for="nm'+i+'">Correct food</label><input id="nm'+i+'" data-i="'+i+'" class="nin" value="'+esc(it.name)+'"></div></div><div class="muted small" style="margin-top:6px">P '+r1(it.protein)+'g · C '+r1(it.carbs)+'g · F '+r1(it.fat)+'g</div></div>'});
+h+='</div><div class="card" style="margin-top:16px"><h3>Nutrition (estimated)</h3><div class="grid g3" style="gap:10px">'+[["Calories",Math.round(t.kcal),"kcal"],["Protein",r1(t.protein),"g"],["Carbs",r1(t.carbs),"g"],["Fat",r1(t.fat),"g"],["Fiber",r1(t.fiber),"g"],["Sugar",r1(t.sugar),"g"],["Sodium",Math.round(t.sodium),"mg"]].map(function(x){return '<div class="stat card" style="padding:12px;border-radius:18px"><b>'+x[1]+'</b><span class="muted small">'+x[0]+' ('+x[2]+')</span></div>'}).join('')+'</div>';
+var tot=t.protein+t.carbs+t.fat||1;
+h+=[["Protein",t.protein],["Carbs",t.carbs],["Fat",t.fat]].map(function(m){var p=Math.round(m[1]/tot*100);return '<div style="margin-top:10px" class="small"><div class="row"><span style="flex:1">'+m[0]+'</span><b>'+p+'% of macros</b></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join('');
+var vit=[];R.items.forEach(function(it){(it.vitamins||[]).forEach(function(v){if(vit.indexOf(v)<0)vit.push(v)})});
+if(vit.length)h+='<p style="margin-top:14px"><b>Notable vitamins and minerals</b><br>'+vit.slice(0,10).map(function(v){return '<span class="pill">'+esc(v)+'</span>'}).join('')+'</p>';
+h+='<div class="est">Estimates only. Foods and portions are identified from the photo; nutrient values are estimated from typical nutrition data for those foods and may differ from the real meal.</div>';
+h+='<label for="mt">Add to</label><select id="mt">'+["breakfast","lunch","dinner","snack"].map(function(m){return '<option value="'+m+'"'+(S.meal===m?' selected':'')+'>'+m[0].toUpperCase()+m.slice(1)+'</option>'}).join('')+'</select>';
+h+='<div class="row" style="margin-top:12px"><button class="btn" id="save" '+(S.saved?'disabled':'')+'>'+(S.saved?'Logged':'Log this meal')+'</button></div>'+(S.saved?'<div class="ok" style="margin-top:12px">Meal logged. <a href="#dashboard">See your dashboard</a></div>':'')+'</div>';
+return h}
+
+V.dashboard=function(){
+var td=log.filter(function(m){return m.date===today()}),T=totals([].concat.apply([],td.map(function(m){return m.items})));
+var pct=Math.min(1,T.kcal/goals.kcal),C=2*Math.PI*54;
+var h='<h2>'+(goals.name?esc(goals.name)+'’s day':'Today')+'</h2><div class="grid g2"><div class="card" style="text-align:center"><svg viewBox="0 0 140 140" width="190" role="img" aria-label="Calories eaten '+Math.round(T.kcal)+' of '+goals.kcal+'"><circle cx="70" cy="70" r="54" fill="none" stroke="var(--mint)" stroke-width="14"/><circle cx="70" cy="70" r="54" fill="none" stroke="var(--pri)" stroke-width="14" stroke-linecap="round" stroke-dasharray="'+(C*pct)+' '+C+'" transform="rotate(-90 70 70)"/><text x="70" y="68" text-anchor="middle" font-family="Fraunces,serif" font-weight="700" font-size="26" fill="var(--tx)">'+Math.round(T.kcal)+'</text><text x="70" y="88" text-anchor="middle" font-size="11" fill="var(--mut)">of '+goals.kcal+' kcal</text></svg><p class="muted">'+Math.max(0,Math.round(goals.kcal-T.kcal))+' kcal left today</p></div><div class="card"><h3>Macros</h3>';
+[["Protein",T.protein,goals.protein],["Carbs",T.carbs,goals.carbs],["Fat",T.fat,goals.fat]].forEach(function(m){h+='<div style="margin:12px 0"><div class="row small"><b style="flex:1">'+m[0]+'</b>'+r1(m[1])+' / '+m[2]+' g</div><div class="bar"><i style="width:'+Math.min(100,m[1]/m[2]*100)+'%"></i></div></div>'});
+h+='</div></div><div class="card" style="margin-top:16px"><h3>Meals today</h3>';
+["breakfast","lunch","dinner","snack"].forEach(function(k){var ms=td.filter(function(m){return m.meal===k}),t=totals([].concat.apply([],ms.map(function(m){return m.items})));h+='<div class="hist"><b style="flex:1;text-transform:capitalize">'+k+'</b><span class="muted small">'+ms.length+' logged</span><span class="pill">'+Math.round(t.kcal)+' kcal</span></div>'});
+h+='</div><div class="card" style="margin-top:16px"><h3>Recent scanned meals</h3>'+(log.length?log.slice(0,4).map(histRow).join(''):'<p class="muted">Nothing logged yet. <a href="#scan">Scan your first meal</a> or load demo data to preview the dashboard.</p><button class="btn sec sm" id="demo">Load demo data</button>')+'</div>';
+h+='<div class="card" style="margin-top:16px"><h3>Tips for a balanced day</h3><ul class="t"><li>Fill half your plate with vegetables or fruit.</li><li>Include a protein source at each meal.</li><li>Choose whole grains and watch sugary drinks.</li><li>Check sodium on packaged and restaurant foods.</li></ul></div><p class="est">Totals are based on estimated values.</p>';
+return h};
+
+function histRow(m){var t=mealTot(m);return '<div class="hist">'+(m.thumb?'<img src="'+m.thumb+'" alt="">':'<div class="ph" aria-hidden="true"></div>')+'<div style="flex:1;min-width:0"><b>'+esc(m.items.map(function(i){return i.name}).join(', '))+'</b><div class="muted small">'+esc(m.date)+' · '+esc(m.meal)+' · score '+Math.round(n(m.score))+'</div><div class="muted small">P '+r1(t.protein)+'g · C '+r1(t.carbs)+'g · F '+r1(t.fat)+'g · Fiber '+r1(t.fiber)+'g · Na '+Math.round(t.sodium)+'mg</div></div><span class="pill">'+Math.round(t.kcal)+' kcal</span><button class="btn sec sm del" data-id="'+m.id+'" aria-label="Delete meal">Delete</button></div>'}
+V.history=function(){return '<h2>Food history</h2><div class="card">'+(log.length?log.map(histRow).join('')+'<p class="est">Values are estimates.</p>':'<p class="muted">No meals yet. <a href="#scan">Scan your food</a> to start your history.</p>')+'</div>'};
+
+V.profile=function(){
+return '<h2>Profile and settings</h2><div class="grid g2"><div class="card"><h3>Profile</h3><label for="pn">Name</label><input id="pn" value="'+esc(goals.name)+'"><h3 style="margin-top:20px">Daily goals</h3><label for="pk">Calories (kcal)</label><input id="pk" type="number" min="800" value="'+goals.kcal+'"><label for="pp">Protein (g)</label><input id="pp" type="number" min="0" value="'+goals.protein+'"><label for="pc">Carbohydrates (g)</label><input id="pc" type="number" min="0" value="'+goals.carbs+'"><label for="pf">Fat (g)</label><input id="pf" type="number" min="0" value="'+goals.fat+'"></div><div class="card"><h3>Dietary preferences</h3><p class="muted small">Used to tailor swaps and tips.</p>'+PREFS.map(function(p){var on=goals.prefs.indexOf(p)>=0;return '<label style="display:flex;gap:10px;align-items:center;font-weight:500"><input type="checkbox" style="width:auto" class="pf" value="'+p+'"'+(on?' checked':'')+'> '+p+'</label>'}).join('')+'<div class="row" style="margin-top:18px"><button class="btn" id="saveg">Save settings</button></div><div id="gmsg"></div><h3 style="margin-top:24px">Account and data</h3><p class="muted small">Your goals and meal log are stored privately in this browser on this device. Clearing data cannot be undone.</p><button class="btn sec sm" id="clrdata">Clear all my data</button><div id="cmsg"></div></div></div>'};
+
+/* ---------- logic ---------- */
+function shrink(file,max,q){return new Promise(function(res,rej){var u=URL.createObjectURL(file),im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(function(b){b?res({blob:b,url:c.toDataURL("image/jpeg",q)}):rej(new Error("x"))},"image/jpeg",q)};im.onerror=function(){rej(new Error("That file could not be read as an image."))};im.src=u})}
+function setFile(f){if(!f)return;if(!/^image\//.test(f.type)){S.err="Please choose an image file.";render();return}
+S.err="";S.res=null;S.saved=false;
+Promise.all([shrink(f,1280,.85),shrink(f,120,.6)]).then(function(a){S.blob=a[0].blob;S.img=a[0].url;S.thumb=a[1].url;render()}).catch(function(e){S.err=e.message;render()})}
+function stopCam(){if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}}
+function parseJ(t){var m=String(t).replace(/```json|```/g,"").match(/\{[\s\S]*\}/);if(!m)throw new Error("bad");return JSON.parse(m[0])}
+var SCHEMA='Return ONLY JSON: {"items":[{"name":string,"serving_text":string,"grams":number,"kcal":number,"protein":number,"carbs":number,"fat":number,"fiber":number,"sugar":number,"sodium":number,"vitamins":[string]}],"score":integer 1-100,"reason":string,"strengths":[string],"weaknesses":[string],"alternatives":[string]}. Nutrient numbers are for the stated serving, estimated from typical nutrition data (e.g. USDA values), in kcal, g and mg. Do not claim to measure nutrients from the image. "vitamins" lists only vitamins/minerals the food is reliably a good source of; use [] if unsure. Keep strings short.';
+async function sampler(){var s=await claude.use("sample");if(!s)throw new Error("AI analysis is not available here. Open this page signed in to claude.ai and allow the AI permission.");return s}
+async function analyze(){S.busy=true;S.err="";S.res=null;S.saved=false;render();
+try{var s=await sampler(),lim=await s.limits();if(!lim||!lim.images)throw new Error("Image analysis is not enabled for this viewer.");
+var p="You are a nutrition analyst. Identify every distinct food or drink in the photo (separate plate components as separate items), estimate each portion in grams from visual cues, and estimate nutrition per item. If the image has no food, return {\"items\":[]}. User dietary preferences: "+(goals.prefs.join(", ")||"none")+". Tailor alternatives to them. "+SCHEMA;
+var out=await s(p,{images:[S.blob],modelTier:"default",cache:false});var j=parseJ(out.text);
+if(!j.items||!j.items.length)throw new Error("No food was detected. Try a clearer, well-lit photo with the food in view.");
+j.items.forEach(function(i){i.base=n(i.grams)||100;i.b={};["kcal","protein","carbs","fat","fiber","sugar","sodium"].forEach(function(k){i.b[k]=n(i[k])})});S.res=j}
+catch(e){S.err=e&&e.code==="not_granted"?"AI permission was declined. Allow it to analyze food.":e&&e.code==="rate_limited"?"Too many requests. Wait a moment and try again.":(e&&e.message)||"Analysis failed. Check your connection and try again."}
+S.busy=false;render()}
+async function reEst(i,name){var it=S.res.items[i];S.err="";
+try{var s=await sampler();var o=await s('Re-estimate one food item. Food: "'+name+'". Assume the same portion of about '+Math.round(n(it.grams))+' g unless the name implies otherwise. Return ONLY JSON for one item: {"name":string,"serving_text":string,"grams":number,"kcal":number,"protein":number,"carbs":number,"fat":number,"fiber":number,"sugar":number,"sodium":number,"vitamins":[string]}. Estimated from typical nutrition data.',{modelTier:"quick",cache:false});
+var j=parseJ(o.text);j.base=n(j.grams)||100;j.b={};["kcal","protein","carbs","fat","fiber","sugar","sodium"].forEach(function(k){j.b[k]=n(j[k])});S.res.items[i]=j}
+catch(e){S.err="Could not update that food. "+((e&&e.message)||"")}
+render()}
+function scaleItem(i,g){var it=S.res.items[i];g=Math.max(1,n(g));var f=g/it.base;it.grams=g;["kcal","protein","carbs","fat","fiber","sugar","sodium"].forEach(function(k){it[k]=it.b[k]*f})}
+function saveMeal(){S.meal=document.getElementById("mt").value;log.unshift({id:"m"+Date.now(),date:today(),meal:S.meal,thumb:S.thumb,score:S.res.score,items:S.res.items.map(function(i){return{name:i.name,grams:i.grams,kcal:i.kcal,protein:i.protein,carbs:i.carbs,fat:i.fat,fiber:i.fiber,sugar:i.sugar,sodium:i.sodium}})});sv("ns_log",log);S.saved=true;render()}
+function demo(){var d=function(n,g,k,p,c,f,fi,su,so){return{name:n,grams:g,kcal:k,protein:p,carbs:c,fat:f,fiber:fi,sugar:su,sodium:so}};
+log=[{id:"d1",date:today(),meal:"breakfast",score:82,items:[d("Oatmeal with berries (demo)",250,280,9,48,5,7,12,90)]},{id:"d2",date:today(),meal:"lunch",score:68,items:[d("Grilled chicken salad (demo)",350,420,38,18,22,6,6,720)]},{id:"d3",date:today(),meal:"snack",score:40,items:[d("Chocolate bar (demo)",45,240,3,26,14,2,22,40)]}].concat(log);sv("ns_log",log);render()}
+
+function bind(){var $=function(i){return document.getElementById(i)};
+if($("up"))$("up").onclick=function(){$("file").click()};
+if($("file"))$("file").onchange=function(e){setFile(e.target.files[0])};
+if($("file2"))$("file2").onchange=function(e){setFile(e.target.files[0])};
+if($("cam"))$("cam").onclick=async function(){if(window.matchMedia&&matchMedia("(pointer:coarse)").matches){$("file2").click();return}try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;S.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});S.err="";render()}catch(e){S.err="Live camera is blocked in this view. Allow camera access in your browser, or use Upload image.";render()}};
+if($("vid"))$("vid").srcObject=S.stream;
+if($("snap"))$("snap").onclick=function(){var v=$("vid"),c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(function(b){stopCam();if(b)setFile(new File([b],"capture.jpg",{type:"image/jpeg"}));else render()},"image/jpeg",.9)};
+if($("stopcam"))$("stopcam").onclick=function(){stopCam();render()};
+if($("go"))$("go").onclick=analyze;
+if($("clr"))$("clr").onclick=function(){S.img=S.blob=S.thumb=S.res=null;S.err="";S.saved=false;render()};
+document.querySelectorAll(".gin").forEach(function(e){e.onchange=function(){scaleItem(+e.dataset.i,e.value);render()}});
+document.querySelectorAll(".nin").forEach(function(e){e.onchange=function(){if(e.value.trim()&&e.value!==S.res.items[+e.dataset.i].name)reEst(+e.dataset.i,e.value.trim())}});
+if($("save"))$("save").onclick=saveMeal;
+if($("demo"))$("demo").onclick=demo;
+document.querySelectorAll(".del").forEach(function(b){b.onclick=function(){log=log.filter(function(m){return m.id!==b.dataset.id});sv("ns_log",log);render()}});
+if($("saveg"))$("saveg").onclick=function(){goals={name:$("pn").value.trim().slice(0,40),kcal:Math.max(800,n($("pk").value)||2000),protein:n($("pp").value)||100,carbs:n($("pc").value)||250,fat:n($("pf").value)||65,prefs:[].slice.call(document.querySelectorAll(".pf:checked")).map(function(x){return x.value})};sv("ns_goals",goals);$("gmsg").innerHTML='<div class="ok" style="margin-top:12px">Settings saved.</div>'};
+if($("clrdata"))$("clrdata").onclick=function(){if($("cmsg").dataset.c!=="1"){$("cmsg").dataset.c="1";$("cmsg").innerHTML='<div class="err" style="margin-top:10px">This deletes your meals and goals. <button class="btn sm" id="yes" style="background:var(--warn)">Yes, delete</button></div>';$("yes").onclick=function(){log=[];goals=Object.assign({},DEF);sv("ns_log",log);sv("ns_goals",goals);render()}}}}
+
+function render(){var r=(location.hash||"#home").slice(1);if(!V[r])r="home";if(r!=="scan")stopCam();
+document.querySelectorAll("nav a.l").forEach(function(a){a.classList.toggle("on",a.dataset.r===r)});
+app.innerHTML=V[r]();bind()}
+window.addEventListener("hashchange",function(){render();window.scrollTo(0,0)});
+render();
+})();
+</script>
+</body>
+</html>
